@@ -1,24 +1,92 @@
 "use client";
 
+const DURATION = 550; //CIRCLE DURATION IN MS
+
 export default function ThemeToggle() {
   // Runs when the button is clicked
-  function toggleTheme() {
-    const html = document.documentElement; // the <html> tag
-    // Adds "dark" if it's missing, removes it if it's there.
-    // Returns true if the page is now dark.
-    const isDark = html.classList.toggle("dark");
-    // Remember the choice so the next visit opens in the same mode
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+  function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+    const html = document.documentElement;
+
+    //Centre where ripple starts
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    //Diameter to cover everything
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    //Switch to toggle
+    function switchTheme() {
+      const isDark = html.classList.toggle("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    }
+
+    //Turn off animation
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!document.startViewTransition || reduceMotion) {
+      switchTheme();
+      return;
+    }
+
+    //Run switch theme
+    const transition = document.startViewTransition(switchTheme);
+
+    //Start animation
+    transition.ready.then(() => {
+      html.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: DURATION,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+
+      const ring = document.createElement("div");
+      ring.className = "theme-ripple";
+      document.body.appendChild(ring);
+
+      ring
+        .animate(
+          [
+            // start: a dot at the button
+            {
+              left: `${x}px`,
+              top: `${y}px`,
+              width: "0px",
+              height: "0px",
+              opacity: 1,
+            },
+            {
+              left: `${x - radius}px`,
+              top: `${y - radius}px`,
+              width: `${radius * 2}px`,
+              height: `${radius * 2}px`,
+              opacity: 0.2,
+            },
+          ],
+          { duration: DURATION, easing: "ease-in-out" },
+        )
+        .finished.then(() => ring.remove());
+    });
   }
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      // aria-label: what screen readers say, since the button has no text
       aria-label="Switch between light and dark mode"
-      // nav-link = same hover colour as the other navbar links (from globals.css)
-      className="nav-link cursor-pointer transition-colors"
+      className="theme-toggle cursor-pointer transition-colors"
     >
       {/* Moon icon: shown in light mode (click to go dark) */}
       <svg

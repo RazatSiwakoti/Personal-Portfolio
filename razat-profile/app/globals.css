@@ -1,27 +1,193 @@
-/*    globals.css: styles for the whole website */
+/* =====================================================
+   globals.css: styles for the whole website
+   Palette: Charcoal + Petrol
+   ===================================================== */
 
 /* Loads Tailwind (do not remove) */
 @import "tailwindcss";
+
+/* Connects the Geist fonts from layout.tsx. Not colour related. Do not remove. */
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-/*    LIGHT MODE (default)    */
+/* =====================================================
+   LIGHT MODE (default)
+   Used when <html> does NOT have the "dark" class
+   ===================================================== */
 
-/* Body: the main page area */
+/* Page background and normal (grey) text */
 body {
-  background-color: #e4e4e4; /* body background */
-  color: rgb(255, 255, 255); /* body text */
+  background-color: #e4e4e4; /* page background */
+  color: #555a64; /* paragraph / grey text */
 }
 
-/* Navbar: the bar at the top */
+/* Headings and bold text: applied automatically, no class needed */
+h1,
+h2,
+h3,
+strong {
+  color: #000000; /* heading colour */
+}
+
+/* Petrol accent: wrap any word in <span className="accent"> */
+.accent {
+  color: #155e75;
+}
+
+/* Navbar */
 .navbar {
-  background-color: #3f3f3d;
-  color: #555a64;
+  background-color: #3f3f3d; /* navbar background */
+  color: #e4e4e4; /* navbar text */
+  border-bottom: 1px solid #3f3f3d; /* thin line under the navbar */
 }
 
-/* Navbar links when the mouse is over them */
-.nav-link:hover {
-  color: #000000; /* navbar text on hover */
+/* "RS" logo: slightly brighter than the links */
+.nav-logo {
+  color: #ffffff;
+}
+
+/* Navbar links and toggle on hover */
+
+/* Color Change and sliding underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #5ec8e0;
+}
+
+/*Underline Hover*/
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Theme Color Change and icon tilt*/
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: #5ec8e0;
+}
+
+/* Smooth tilt animation for the moon/sun icon */
+.theme-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(20deg);
+}
+
+/* Resume button */
+.resume-btn {
+  padding: 8px 20px; /* button size: vertical | horizontal */
+  border: 1px solid #000000; /* border matches the background */
+  border-radius: 8px; /* corner roundness */
+  font-size: 14px; /* text size */
+  font-weight: 500; /* text thickness */
+  font-family: inherit; /* same font as the site */
+  background-color: #000000; /* button background */
+  color: #ffffff; /* button text */
+  cursor: pointer; /* hand cursor */
+  transition: all 0.2s ease; /* smooth hover animation */
+}
+
+/* Resume button on hover: turns Petrol */
+.resume-btn:hover {
+  background-color: #155e75;
+  border-color: #155e75;
+  color: #ffffff;
+}
+
+/* =====================================================
+   DARK MODE
+   Used when <html> HAS the "dark" class (added by the toggle).
+   ".dark" in front makes these rules win over light mode.
+   ===================================================== */
+
+.dark body {
+  background-color: #1b1b1b; /* page background */
+  color: #a3a8b3; /* grey text (lighter so it stays readable) */
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark strong {
+  color: #ffffff; /* heading colour */
+}
+
+.dark .accent {
+  color: #5ec8e0; /* lighter Petrol for dark backgrounds */
+}
+
+.dark .navbar {
+  background-color: #0d0d0d; /* navbar background */
+  color: #e4e4e4; /* navbar text */
+  border-bottom-color: #2a2a2a; /* thin line under the navbar */
+}
+
+.dark .resume-btn {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.dark .resume-btn:hover {
+  background-color: #5ec8e0;
+  border-color: #5ec8e0;
+  color: #000000;
+}
+
+/*   TOGGLE ICONS: show only one at a time */
+
+/* Light mode */
+.icon-sun {
+  display: none;
+}
+
+/* Dark mode */
+.dark .icon-sun {
+  display: block;
+}
+.dark .icon-moon {
+  display: none;
+}
+
+/*Theme switch animation*/
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Ring with edge */
+.theme-ripple {
+  position: fixed; /* positioned on the screen, not the page */
+  border: 2px solid #155e75; /* ring colour when switching TO light mode */
+  border-radius: 50%; /* makes the square a circle */
+  pointer-events: none; /* clicks pass through it */
+  z-index: 9999; /* above everything else */
+}
+
+/*dark mode*/
+.dark .theme-ripple {
+  border-color: #5ec8e0;
 }

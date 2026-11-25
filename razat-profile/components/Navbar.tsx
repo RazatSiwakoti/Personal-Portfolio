@@ -1,5 +1,5 @@
 // Navbar.tsx: the bar shown at the top of every page
-// Colours come from globals.css (.navbar and .nav-link)
+// Colours come from globals.css (.navbar, .nav-logo, .nav-link)
 import Link from "next/link";
 import ThemeToggle from "./Themetoggle";
 
@@ -13,35 +13,36 @@ const NavLinks = [
 
 export default function Navbar() {
   return (
-    // "navbar" = colours from globals.css
     // sticky top-0 z-50 = stays at the top while scrolling, above other content
     <header className="navbar sticky top-0 z-50">
+      {/* justify-between: logo on the far left, everything else on the far right */}
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         {/* Name logo */}
-        <Link href="/" className="text-lg font-bold">
+        <Link href="/" className="nav-logo text-lg font-bold">
           RS
         </Link>
 
-        {/* map() loops over NavLinks and creates one link per item */}
-        <ul className="flex gap-6 text-sm">
-          {NavLinks.map((link) => (
-            <li key={link.href}>
-              {/* "nav-link" = hover colour from globals.css
-                  transition-colors = colour fades smoothly instead of snapping */}
-              <Link href={link.href} className="nav-link transition-colors">
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* Right side: links, divider and toggle grouped together */}
+        <div className="flex items-center text-sm">
+          {/* Links: gap-6 = 24px between each */}
+          <ul className="flex gap-6">
+            {NavLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="nav-link transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        <span aria-hidden="true" className="mx-8 opacity-50">
-          {" "}
-          |{" "}
-        </span>
+          {/* Divider: mx-8 = 32px each side (more space than between links) */}
+          <span aria-hidden="true" className="mx-8 opacity-50">
+            |
+          </span>
 
-        {/*Toggle Button */}
-        <ThemeToggle />
+          {/* Light/dark mode button */}
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   );
