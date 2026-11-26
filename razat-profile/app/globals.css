@@ -8,7 +8,8 @@
 
 /* Connects the Geist fonts from layout.tsx. Not colour related. Do not remove. */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  /* System font: each device uses its own UI font, so nothing to download */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -20,14 +21,13 @@
 /* Page background and normal (grey) text */
 body {
   background-color: #e4e4e4; /* page background */
-  color: #555a64; /* paragraph / grey text */
+  color: #7d828b; /* paragraph / grey text */
 }
 
-/* Headings and bold text: applied automatically, no class needed */
+/* Headings: applied automatically, no class needed (bold text keeps the grey body colour) */
 h1,
 h2,
-h3,
-strong {
+h3 {
   color: #000000; /* heading colour */
 }
 
@@ -96,23 +96,27 @@ strong {
 
 /* Resume button */
 .resume-btn {
-  padding: 8px 20px; /* button size: vertical | horizontal */
+  display: inline-block;
+  padding: 10px 24px; /* button size: vertical | horizontal */
   border: 1px solid #000000; /* border matches the background */
   border-radius: 8px; /* corner roundness */
-  font-size: 14px; /* text size */
+  font-size: 16px; /* text size */
   font-weight: 500; /* text thickness */
   font-family: inherit; /* same font as the site */
   background-color: #000000; /* button background */
   color: #ffffff; /* button text */
   cursor: pointer; /* hand cursor */
-  transition: all 0.2s ease; /* smooth hover animation */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* smooth hover lift */
 }
 
 /* Resume button on hover: turns Petrol */
+/* Hover: lift up slightly, no colour change */
 .resume-btn:hover {
-  background-color: #155e75;
-  border-color: #155e75;
-  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+.resume-btn:active {
+  transform: translateY(0);
 }
 
 /* =====================================================
@@ -123,13 +127,12 @@ strong {
 
 .dark body {
   background-color: #1b1b1b; /* page background */
-  color: #a3a8b3; /* grey text (lighter so it stays readable) */
+  color: #c9ccd2; /* grey text (lighter so it stays readable) */
 }
 
 .dark h1,
 .dark h2,
-.dark h3,
-.dark strong {
+.dark h3 {
   color: #ffffff; /* heading colour */
 }
 
@@ -150,9 +153,7 @@ strong {
 }
 
 .dark .resume-btn:hover {
-  background-color: #5ec8e0;
-  border-color: #5ec8e0;
-  color: #000000;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 
 /*   TOGGLE ICONS: show only one at a time */
@@ -190,4 +191,106 @@ strong {
 /*dark mode*/
 .dark .theme-ripple {
   border-color: #5ec8e0;
+}
+
+/* Terminal prompt line: Petrol */
+.terminal-prompt {
+  color: #155e75;
+}
+.dark .terminal-prompt {
+  color: #5ec8e0;
+}
+
+.typing {
+  display: inline-block;
+  overflow: hidden; /* hides letters that aren't "typed" yet */
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: calc(var(--chars) * 1ch);
+  /* name | speed | one step per letter | wait 0.4s before typing | keep end state */
+  animation: typing 0.9s steps(var(--chars)) 0.4s both;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+}
+
+/* Blinking block cursor after the command */
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: currentColor; /* same Petrol as the prompt */
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Profile picture: thin outline ring */
+.avatar {
+  border: 5px solid #c2c2c2;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); /* soft shadow */
+}
+.dark .avatar {
+  border-color: #3a3a3a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); /* darker so it still shows on dark bg */
+}
+
+/* Petrol outline when reached with the Tab key */
+.avatar:focus-visible {
+  outline: 2px solid #155e75;
+  outline-offset: 4px;
+}
+.dark .avatar:focus-visible {
+  outline-color: #5ec8e0;
+}
+
+/* Social icons under the name */
+/* Hover: icon moves up and turns its brand colour (--brand is set in Hero.tsx) */
+.social-link {
+  display: inline-block;
+  color: #000000;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--brand);
+  transform: translateY(-3px);
+}
+.dark .social-link {
+  color: #ffffff;
+}
+.dark .social-link:hover,
+.dark .social-link:focus-visible {
+  color: var(--brand);
+}
+
+/* Visitors who turned off animations: no typing or blinking, text shows instantly */
+@media (prefers-reduced-motion: reduce) {
+  .typing,
+  .terminal-cursor {
+    animation: none;
+  }
+  .resume-btn:hover,
+  .social-link:hover,
+  .social-link:focus-visible {
+    transform: none;
+  }
+}
+
+/* Smooth cursor: hide the native cursor on mouse devices */
+@media (any-hover: hover) and (any-pointer: fine) {
+  * {
+    cursor: none !important;
+  }
 }

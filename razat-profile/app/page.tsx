@@ -1,26 +1,12 @@
 // page.tsx: the home page. Each section id must match a navbar href (without #)
+import Hero from "@/components/Hero";
+
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-6">
+    // w-full: lets the content use the full width (up to max-w-5xl) and line up with the navbar
+    <main className="mx-auto w-full max-w-5xl px-6">
       {/* Intro */}
-
-      <section className="py-20">
-        <h1 className="text-4xl font-bold">Razat Siwakoti ---------h1</h1>
-        <p className="mt-2 text-lg">
-          Software Engineer | AI Engineer | IT------p1
-        </p>
-
-        <h2> I do things</h2>
-
-        <p>
-          {" "}
-          This is a <strong>bold part</strong> as well
-        </p>
-
-        <button className="rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium transition hover:bg-gray-100">
-          Resume
-        </button>
-      </section>
+      <Hero />
 
       {/* scroll-mt-20 stops the sticky navbar from covering each heading */}
       <section id="experience" className="scroll-mt-20 py-10">

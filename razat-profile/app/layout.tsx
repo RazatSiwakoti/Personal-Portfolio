@@ -1,14 +1,9 @@
 // layout.tsx: wraps every page of the site (navbar, fonts, page title)
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google"; // Google fonts, loaded by Next.js
+import { Geist_Mono } from "next/font/google"; // Google fonts, loaded by Next.js
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-
-// Main font for normal text
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { SmoothCursor } from "@/components/ui/smooth-cursor";
 
 // Monospace font for code or terminal-style text
 const geistMono = Geist_Mono({
@@ -42,14 +37,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${geistMono.variable} h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      {/* font-sans applies the Geist font to the whole site */}
+      {/* font-sans applies the system font to the whole site (set in globals.css) */}
       <body className="flex min-h-full flex-col font-sans">
+        <SmoothCursor />
         <Navbar />
         {children}
       </body>
