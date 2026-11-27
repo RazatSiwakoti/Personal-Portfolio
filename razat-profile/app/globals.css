@@ -293,4 +293,379 @@ h3 {
   * {
     cursor: none !important;
   }
+  /* Keep the normal text cursor inside form fields */
+  input,
+  textarea {
+    cursor: text !important;
+  }
+}
+
+/* =====================================================
+   SECTIONS BELOW THE HERO
+   ===================================================== */
+
+/* Small "01 / experience" label above each section title */
+.section-label {
+  color: #155e75;
+}
+.dark .section-label {
+  color: #5ec8e0;
+}
+
+/* Short accent line under each section title */
+.section-line {
+  background-color: #155e75;
+}
+.dark .section-line {
+  background-color: #5ec8e0;
+}
+
+/* Card: slightly lighter than the page, thin border */
+.card {
+  background-color: #eeeeee;
+  border: 1px solid #d4d4d4;
+  border-radius: 14px;
+}
+.dark .card {
+  background-color: #232323;
+  border-color: #2f2f2f;
+}
+
+/* Timeline: vertical line on the left of the Experience entries */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: #cfcfcf;
+}
+.dark .timeline::before {
+  background-color: #333333;
+}
+@media (min-width: 640px) {
+  .timeline::before {
+    left: 11px;
+  }
+}
+
+/* Dot on the timeline, lined up with the top of each card */
+.timeline-dot {
+  position: absolute;
+  top: 26px;
+  left: -32px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #e4e4e4;
+  border: 3px solid #9a9ea5;
+}
+.dark .timeline-dot {
+  background-color: #1b1b1b;
+  border-color: #6b7079;
+}
+.timeline-dot--live {
+  border-color: #155e75;
+}
+.dark .timeline-dot--live {
+  border-color: #5ec8e0;
+}
+@media (min-width: 640px) {
+  .timeline-dot {
+    left: -36px;
+  }
+}
+
+/* "Open to work" pill with a slow pulsing dot */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #15803d;
+  background-color: rgba(34, 197, 94, 0.12);
+}
+.dark .status-pill {
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.12);
+}
+.status-pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+.status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-pulse::after {
+    animation: none;
+  }
+}
+
+/* Round icon background (Education cards) */
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #155e75;
+  background-color: rgba(21, 94, 117, 0.1);
+}
+.dark .icon-badge {
+  color: #5ec8e0;
+  background-color: rgba(94, 200, 224, 0.12);
+}
+
+/* Small rounded label: coursework, project tech */
+.tag {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+  border: 1px solid #d0d0d0;
+  background-color: #e6e6e6;
+}
+.dark .tag {
+  border-color: #353535;
+  background-color: #1d1d1d;
+}
+
+/* =====================================================
+   SKILLS: scrolling logo rows
+   ===================================================== */
+
+/* Window the row scrolls inside; edges fade out */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Two copies of the list side by side; moving by -50% lines copy 2 up where copy 1 started */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track--reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* margin-right on every pill (not gap) so both copies are exactly the same width */
+.marquee-list {
+  display: flex;
+  min-width: max-content;
+}
+.marquee-list > li {
+  margin-right: 12px;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #3a3d42;
+  background-color: #eeeeee;
+  border: 1px solid #d4d4d4;
+  transition: transform 0.2s ease;
+}
+.dark .skill-pill {
+  color: #e4e4e4;
+  background-color: #232323;
+  border-color: #2f2f2f;
+}
+.skill-pill:hover {
+  transform: translateY(-3px);
+}
+
+/* Reduced motion: no scrolling, show each list once and let it wrap */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .marquee-list {
+    flex-wrap: wrap;
+    min-width: 0;
+    row-gap: 10px;
+  }
+  .marquee-copy {
+    display: none;
+  }
+  .skill-pill:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   PROJECTS: cards
+   ===================================================== */
+
+/* Card lifts and the picture zooms slightly on hover */
+.project-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+.dark .project-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.project-img,
+.project-placeholder {
+  transition: transform 0.5s ease;
+}
+.project-card:hover .project-img,
+.project-card:hover .project-placeholder {
+  transform: scale(1.04);
+}
+
+/* Placeholder: accent tint with a faint dot grid and the project's initials */
+.project-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: #dde6e8;
+  background-image: radial-gradient(rgba(21, 94, 117, 0.18) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.project-placeholder span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #155e75;
+}
+.dark .project-placeholder {
+  background-color: #1e2a2e;
+  background-image: radial-gradient(rgba(94, 200, 224, 0.16) 1px, transparent 1px);
+}
+.dark .project-placeholder span {
+  color: #5ec8e0;
+}
+.project-media {
+  border-bottom: 1px solid #d4d4d4;
+}
+.dark .project-media {
+  border-bottom-color: #2f2f2f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .project-card:hover .project-img,
+  .project-card:hover .project-placeholder {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3a3d42;
+}
+.dark .field-label {
+  color: #e4e4e4;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 16px; /* 16px stops iPhones zooming in when the field is tapped */
+  color: #111111;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.field::placeholder {
+  color: #9a9ea5;
+}
+.field:focus {
+  outline: none;
+  border-color: #155e75;
+  box-shadow: 0 0 0 3px rgba(21, 94, 117, 0.18);
+}
+.dark .field {
+  color: #f1f1f1;
+  background-color: #1b1b1b;
+  border-color: #353535;
+}
+.dark .field:focus {
+  border-color: #5ec8e0;
+  box-shadow: 0 0 0 3px rgba(94, 200, 224, 0.2);
+}
+
+/* Direct links (email, LinkedIn, GitHub): turn brand colour and nudge right on hover */
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: inherit;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--brand);
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-link:hover,
+  .contact-link:focus-visible {
+    transform: none;
+  }
 }

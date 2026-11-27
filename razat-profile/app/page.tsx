@@ -1,5 +1,10 @@
 // page.tsx: the home page. Each section id must match a navbar href (without #)
+import Contact from "@/components/Contact";
+import Education from "@/components/Education";
+import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
@@ -9,22 +14,16 @@ export default function Home() {
       <Hero />
 
       {/* scroll-mt-20 stops the sticky navbar from covering each heading */}
-      <section id="experience" className="scroll-mt-20 py-10">
-        <h2 className="text-3xl font-bold">Experience</h2>
-      </section>
-
-      <section id="projects" className="scroll-mt-20 py-10">
-        <h2 className="text-3xl font-bold">Projects</h2>
-        <p> This is my project Section</p>
-      </section>
+      <Experience />
+      <Education />
+      <Skills />
+      <Projects />
 
       <section id="certificates" className="scroll-mt-20 py-10">
         <h2 className="text-3xl font-bold">Certificates</h2>
       </section>
 
-      <section id="contact" className="scroll-mt-20 py-10">
-        <h2 className="text-3xl font-bold">Contact</h2>
-      </section>
+      <Contact />
     </main>
   );
 }
