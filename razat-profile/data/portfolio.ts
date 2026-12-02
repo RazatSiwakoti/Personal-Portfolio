@@ -20,14 +20,14 @@ export type Job = {
 
 export const jobs: Job[] = [
   {
-    role: "Crew Member", // TODO: check this is your exact job title
+    role: "Crew Coach",
     company: "McDonald's",
     location: "Bondi Beach, NSW",
-    // dates: "Mon YYYY – Present", // TODO: add your dates
+    dates: "Jan 2022 – Present",
     points: [
-      "Served customers in a fast-paced, high-volume restaurant",
-      "Worked with the team to keep orders accurate and on time during peak hours",
-      "Followed food safety and hygiene procedures on every shift",
+      "Trained and coached 50+ crew members in food preparation standards, kitchen procedures and operational workflows.",
+      "Coordinated kitchen activities during peak hours with 20+ orders while maintaining quality and service standards.",
+      "Maintained food safety and hygiene standards throug rountine temperature checks, stock rotation and compliance logging.",
     ],
   },
 ];
@@ -38,32 +38,51 @@ export type Degree = {
   degree: string;
   major?: string;
   school?: string; // university name. Leave out to hide it
-  years: string;
-  current?: boolean; // shows a "Current" badge
+  years: string; // shown top right, e.g. "2025 – Current"
+  current?: boolean; // adds a pulsing green dot next to the dates
   gpa?: string;
+  grade?: string; // word shown after the GPA, e.g. "Distinction"
   coursework: string[]; // subject names. Empty = section hidden
 };
 
 export const education: Degree[] = [
   {
     degree: "Master of Information Technology",
-    // school: "", // TODO: add from transcript
-    years: "2025 – 2027",
+    school: "King's Own Institute",
+    years: "2025 – Current",
+    gpa: "4.14 / 5",
+    grade: "Distinction",
     current: true,
-    coursework: [], // TODO: add from transcript
+    coursework: [
+      "Database design",
+      "Statistics and Data Analysis",
+      "Web Development",
+      "Cybersecurity",
+      "Security Analysis",
+      "Cloud Security",
+    ],
   },
   {
     degree: "Bachelor of Software Engineering",
     major: "Artificial Intelligence",
-    // school: "", // TODO: add from transcript
+    school: "Torrens University Australia",
     years: "2022 – 2024",
     gpa: "6.08 / 7",
-    coursework: [], // TODO: add from transcript
+    grade: "Distinction",
+    coursework: [
+      "Software Engineering",
+      "Algorithms and Data Structures",
+      "Computer Graphics",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning and LLMs",
+      "Agile Software Development",
+    ],
   },
 ];
 
 /* ===================== SKILLS ===================== */
-// Icons live in components/Skills.tsx (matched by name)
+// Logos live in components/techIcons.ts (matched by name)
 
 export const skillGroups: { title: string; skills: string[] }[] = [
   {
@@ -76,6 +95,7 @@ export const skillGroups: { title: string; skills: string[] }[] = [
       "SQL",
       "HTML",
       "CSS",
+      "C++",
     ],
   },
   {
@@ -101,6 +121,9 @@ export const skillGroups: { title: string; skills: string[] }[] = [
       "Figma",
       "Vercel",
       "Claude Code",
+      "AWS",
+      "Azure",
+      "Antigravity",
     ],
   },
 ];
@@ -120,7 +143,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "EduGuard",
+    name: "EdGuard",
     description:
       "Automated system that detects and monitors at-risk students, with a machine learning engine behind a web dashboard.",
     tech: ["React", "Tailwind CSS", "FastAPI", "PostgreSQL", "scikit-learn"],
@@ -156,14 +179,6 @@ export const projects: Project[] = [
     github:
       "https://github.com/RazatSiwakoti/Multimodal-Magic-A-Fusion-of-Face-Detection-and-Speech-Recognition",
   },
-  {
-    name: "Personal Portfolio",
-    description:
-      "This website: a responsive portfolio with dark mode, scroll animations and a pixel photo transition.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    github: "https://github.com/RazatSiwakoti/Personal-Portfolio",
-    live: "https://razat-siwakoti.vercel.app",
-  },
 ];
 
 /* ===================== CONTACT ===================== */
@@ -174,3 +189,22 @@ export const contact = {
   github: "https://github.com/RazatSiwakoti",
   location: "Sydney, NSW",
 };
+
+/* ===================== CERTIFICATES & AWARDS ===================== */
+
+export type Award = {
+  title: string;
+  subject?: string;
+  school: string;
+  event?: string;
+  year?: string; // TODO: add the year if you want it shown
+};
+
+export const awards: Award[] = [
+  {
+    title: "Academic Excellence Award",
+    subject: "BUS708 – Statistics and Data Analysis",
+    school: "King's Own Institute",
+    event: "Student Awards Recognition",
+  },
+];

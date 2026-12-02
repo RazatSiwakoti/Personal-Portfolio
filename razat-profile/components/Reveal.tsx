@@ -81,58 +81,57 @@ export function RevealItem({ children, className }: Props) {
 // Section heading: the title rises up out of an invisible line (a "mask reveal"),
 // then a short accent line draws itself underneath
 export function RevealHeading({
-  index,
   title,
+  action,
 }: {
-  index: string; // e.g. "01"
   title: string;
+  action?: React.ReactNode; // optional link shown on the right, e.g. "View all projects"
 }) {
-  const label = (
-    <p className="section-label font-mono text-sm">
-      {index} <span className="opacity-60">/</span> {title.toLowerCase()}
-    </p>
-  );
-
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        className="mb-10"
+        className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.6 }}
       >
-        <motion.div
-          variants={{
-            hidden: { opacity: 0 },
-            show: { opacity: 1, transition: { duration: 0.6 } },
-          }}
-        >
-          {label}
-        </motion.div>
+        <div>
+          {/* overflow-hidden is the "mask": the title is hidden below it until it slides up */}
+          <div className="overflow-hidden pb-1">
+            <motion.h2
+              className="text-3xl font-bold sm:text-4xl"
+              variants={{
+                hidden: { y: "110%" },
+                show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+              }}
+            >
+              {title}
+            </motion.h2>
+          </div>
 
-        {/* overflow-hidden is the "mask": the title is hidden below it until it slides up */}
-        <div className="mt-2 overflow-hidden pb-1">
-          <motion.h2
-            className="text-3xl font-bold sm:text-4xl"
+          <motion.span
+            className="section-line mt-3 block h-[3px] w-14 origin-left rounded-full"
             variants={{
-              hidden: { y: "110%" },
-              show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+              hidden: { scaleX: 0 },
+              show: {
+                scaleX: 1,
+                transition: { duration: 0.7, delay: 0.35, ease: EASE },
+              },
             }}
-          >
-            {title}
-          </motion.h2>
+          />
         </div>
 
-        <motion.span
-          className="section-line mt-4 block h-[3px] w-14 origin-left rounded-full"
-          variants={{
-            hidden: { scaleX: 0 },
-            show: {
-              scaleX: 1,
-              transition: { duration: 0.7, delay: 0.35, ease: EASE },
-            },
-          }}
-        />
+        {action && (
+          <motion.div
+            className="pb-1"
+            variants={{
+              hidden: { opacity: 0 },
+              show: { opacity: 1, transition: { duration: 0.8, delay: 0.5 } },
+            }}
+          >
+            {action}
+          </motion.div>
+        )}
       </motion.div>
     </MotionConfig>
   );

@@ -32,8 +32,8 @@ const links = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 py-16 sm:py-20">
-      <RevealHeading index="05" title="Contact" />
+    <section id="contact" className="scroll-mt-20 py-8 sm:py-10">
+      <RevealHeading title="Contact" />
 
       {/* Stacked on phones and tablets, side by side on desktop */}
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-12">

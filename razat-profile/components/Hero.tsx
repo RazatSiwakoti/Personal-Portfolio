@@ -29,7 +29,7 @@ const socialLinks = [
 export default function Hero() {
   return (
     // Phone + tablet: photo block on top (flex-col-reverse). lg (1024px) and up: side by side
-    <section className="flex flex-col-reverse items-center gap-10 py-12 sm:gap-12 sm:py-16 lg:min-h-[80vh] lg:flex-row lg:gap-16 lg:py-28">
+    <section className="flex flex-col-reverse items-center gap-10 pt-12 pb-6 sm:gap-12 sm:pt-16 sm:pb-8 lg:min-h-[80vh] lg:flex-row lg:gap-16 lg:pt-28 lg:pb-12">
       {/* ===== LEFT: text ===== */}
       <div className="w-full max-w-2xl flex-1">
         <TerminalPrompt command="whoami" />

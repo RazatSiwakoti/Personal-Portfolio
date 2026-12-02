@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google"; // Google fonts, loaded by Next.js
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import { SmoothCursor } from "@/components/ui/smooth-cursor";
+import FloatingChat from "@/components/FloatingChat";
+import Footer from "@/components/Footer";
 
 // Monospace font for code or terminal-style text
 const geistMono = Geist_Mono({
@@ -45,9 +46,10 @@ export default function RootLayout({
       </head>
       {/* font-sans applies the system font to the whole site (set in globals.css) */}
       <body className="flex min-h-full flex-col font-sans">
-        <SmoothCursor />
         <Navbar />
         {children}
+        <Footer />
+        <FloatingChat />
       </body>
     </html>
   );

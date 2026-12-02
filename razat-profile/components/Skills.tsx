@@ -19,8 +19,8 @@ function SkillPill({ name }: { name: string }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 py-16 sm:py-20">
-      <RevealHeading index="03" title="Skills" />
+    <section id="skills" className="scroll-mt-20 py-8 sm:py-10">
+      <RevealHeading title="Skills" />
 
       <div className="space-y-8">
         {skillGroups.map((group, i) => (

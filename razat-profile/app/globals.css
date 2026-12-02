@@ -288,29 +288,9 @@ h3 {
   }
 }
 
-/* Smooth cursor: hide the native cursor on mouse devices */
-@media (any-hover: hover) and (any-pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-  /* Keep the normal text cursor inside form fields */
-  input,
-  textarea {
-    cursor: text !important;
-  }
-}
-
 /* =====================================================
    SECTIONS BELOW THE HERO
    ===================================================== */
-
-/* Small "01 / experience" label above each section title */
-.section-label {
-  color: #155e75;
-}
-.dark .section-label {
-  color: #5ec8e0;
-}
 
 /* Short accent line under each section title */
 .section-line {
@@ -325,8 +305,10 @@ h3 {
   background-color: #eeeeee;
   border: 1px solid #d4d4d4;
   border-radius: 14px;
+  color: #5a5f69; /* text inside cards: darker grey than the page text so it reads clearly */
 }
 .dark .card {
+  color: #c9ccd2;
   background-color: #232323;
   border-color: #2f2f2f;
 }
@@ -424,6 +406,22 @@ h3 {
   }
 }
 
+/* Small rounded label: coursework */
+.tag {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3f434b; /* darker than the card text so tag labels are easy to read */
+  border: 1px solid #c4c4c4;
+  background-color: #e2e2e2;
+}
+.dark .tag {
+  color: #e2e4e8;
+  border-color: #3a3a3a;
+  background-color: #1d1d1d;
+}
+
 /* Round icon background (Education cards) */
 .icon-badge {
   display: inline-grid;
@@ -439,18 +437,6 @@ h3 {
   background-color: rgba(94, 200, 224, 0.12);
 }
 
-/* Small rounded label: coursework, project tech */
-.tag {
-  padding: 4px 10px;
-  border-radius: 9999px;
-  font-size: 13px;
-  border: 1px solid #d0d0d0;
-  background-color: #e6e6e6;
-}
-.dark .tag {
-  border-color: #353535;
-  background-color: #1d1d1d;
-}
 
 /* =====================================================
    SKILLS: scrolling logo rows
@@ -668,4 +654,145 @@ h3 {
   .contact-link:focus-visible {
     transform: none;
   }
+}
+
+/* Just the pulsing dot (no pill background) for the "current" degree */
+.status-dot-only {
+  padding: 0;
+  background: none;
+}
+.dark .status-dot-only {
+  background: none;
+}
+
+/* "Back home" link on the /projects page */
+.nav-link-back {
+  transition: color 0.2s ease;
+}
+.nav-link-back:hover,
+.nav-link-back:focus-visible {
+  color: #155e75;
+}
+.dark .nav-link-back:hover,
+.dark .nav-link-back:focus-visible {
+  color: #5ec8e0;
+}
+
+/* =====================================================
+   FOOTER, CHAT WINDOW, DISABLED BUTTONS
+   ===================================================== */
+
+.site-footer {
+  border-top: 1px solid #d0d0d0;
+}
+.dark .site-footer {
+  border-top-color: #2a2a2a;
+}
+
+.chat-header {
+  border-bottom: 1px solid #d4d4d4;
+}
+.dark .chat-header {
+  border-bottom-color: #2f2f2f;
+}
+/* Greyed-out buttons: no lift on hover */
+.resume-btn:disabled,
+.resume-btn:disabled:hover,
+.dark .resume-btn:disabled:hover {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =====================================================
+   FLOATING CHAT BUTTON (bottom-right)
+   ===================================================== */
+
+.floating-chat {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .floating-chat {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+.chat-launcher {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  color: #ffffff;
+  background-color: #155e75;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.chat-launcher:hover {
+  transform: scale(1.07);
+}
+.dark .chat-launcher {
+  color: #000000;
+  background-color: #5ec8e0;
+}
+
+/* Chat window: sits just above the round button */
+.chat-window {
+  width: min(92vw, 300px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher:hover {
+    transform: none;
+  }
+}
+
+/* "View all ..." text link on the right of a section heading */
+.view-all {
+  font-style: italic;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.view-all span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.view-all:hover,
+.view-all:focus-visible {
+  color: #155e75;
+}
+.view-all:hover span,
+.view-all:focus-visible span {
+  transform: translateX(4px);
+}
+.dark .view-all:hover,
+.dark .view-all:focus-visible {
+  color: #5ec8e0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-all:hover span,
+  .view-all:focus-visible span {
+    transform: none;
+  }
+}
+
+/* Highlighted text: black in light mode, white in dark mode (GPA, footer name) */
+.highlight {
+  color: #000000;
+}
+.dark .highlight {
+  color: #ffffff;
 }

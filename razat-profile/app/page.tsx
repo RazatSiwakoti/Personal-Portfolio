@@ -1,4 +1,5 @@
 // page.tsx: the home page. Each section id must match a navbar href (without #)
+import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
@@ -19,9 +20,7 @@ export default function Home() {
       <Skills />
       <Projects />
 
-      <section id="certificates" className="scroll-mt-20 py-10">
-        <h2 className="text-3xl font-bold">Certificates</h2>
-      </section>
+      <Certificates />
 
       <Contact />
     </main>

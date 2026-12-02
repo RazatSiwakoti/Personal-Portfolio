@@ -8,12 +8,13 @@ import { useState } from "react";
 import { FaBars, FaXmark } from "react-icons/fa6";
 import ThemeToggle from "./Themetoggle";
 
-// All navbar links live here. Each href must match a section id in page.tsx
+// All navbar links live here. Experience, Projects and Certificates open their own pages;
+// Contact scrolls to the contact section on the home page
 const NavLinks = [
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Contact", href: "#contact" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Certificates", href: "/certificates" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {

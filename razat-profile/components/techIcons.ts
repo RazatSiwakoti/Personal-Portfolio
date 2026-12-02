@@ -1,8 +1,9 @@
 // techIcons.ts: logo + brand colour for every skill / technology (used by Skills and Projects)
 import type { IconType } from "react-icons";
-import { FaJava } from "react-icons/fa";
+import { FaAws, FaJava, FaRocket } from "react-icons/fa";
 import {
   SiClaude,
+  SiCplusplus,
   SiCss,
   SiFastapi,
   SiFigma,
@@ -23,7 +24,7 @@ import {
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import { TbSql } from "react-icons/tb";
+import { TbBrandAzure, TbSql } from "react-icons/tb";
 
 // Logo + brand colour for each skill. "currentColor" = black in light mode, white in dark mode
 export const TECH_ICONS: Record<string, { icon: IconType; color: string }> = {
@@ -49,4 +50,9 @@ export const TECH_ICONS: Record<string, { icon: IconType; color: string }> = {
   Figma: { icon: SiFigma, color: "#F24E1E" },
   Vercel: { icon: SiVercel, color: "currentColor" },
   "Claude Code": { icon: SiClaude, color: "#D97757" },
+  "C++": { icon: SiCplusplus, color: "#00599C" },
+  AWS: { icon: FaAws, color: "#FF9900" },
+  Azure: { icon: TbBrandAzure, color: "#0078D4" },
+  // No official Antigravity logo in the icon library: generic rocket for now
+  Antigravity: { icon: FaRocket, color: "#4285F4" },
 };
